@@ -11,8 +11,16 @@
 ## 目录约定
 
 - `docs/templates/`：六个平台模板与通用底稿，只放模板，不放生成稿。
-- `posts/drafts/`：每次观点的底稿；`posts/<日期>-<主题>/`：该观点的各平台成稿；`posts/README.md`：成稿索引。
+- `docs/<epic名>/`：与该 epic 同名对应的文档目录（底子文档、原始资料、决策日志）；`posts/drafts/`：每次观点的底稿；`posts/<日期>-<主题>/`：该观点的各平台成稿；`posts/README.md`：成稿索引。
 - `context/`：过程记忆；模板与成稿不写入 context/。
+
+## epic 约定
+
+- 本项目下建立的 epic 均为临时短周期 epic（`kind: temp`）：新建用 `mount-init --temp` / `--mark-temp` 标记，收尾走 `devlog archive`（归档即终态，不 reopen）；`misc` 仍为常驻散修兜底。
+
+## skill 索引
+
+- 项目 skill 池见 `.agents/skills/README.md`；新增或修改 skill 后同步更新该索引表。
 
 ## 收尾自检
 

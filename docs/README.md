@@ -16,3 +16,14 @@ updated: 2026-12-08
 - [微博](templates/weibo.md) — 短文案模板：正文、可选追加、话题与配图
 - [知乎](templates/zhihu.md) — 回答与文章模板：问题回应、背景、经历、判断、边界与结尾
 - [朋友圈](templates/wechat-moments.md) — 短文案模板：正文、可选追加、配图与可见范围
+
+## posts/（epic 文档域）
+
+- [观点转多平台发帖（分支定位）](posts/posts.md) — posts epic 底子文档：模板/流程/成稿分工与决策日志
+
+## midnight-ordinary-jobs/（epic 文档域）
+
+> 与 `context/epics/midnight-ordinary-jobs/` 同名对应：底子文档、原始资料与决策日志都在本目录。
+
+- [边缘职业的深夜烟火气](midnight-ordinary-jobs/midnight-ordinary-jobs.md) — Epic 底子文档：冷门职业外壳下的平实打工人的日常
+- [原始资料](midnight-ordinary-jobs/sources.md) — 用户提供的剧集参考原文
