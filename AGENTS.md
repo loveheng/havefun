@@ -11,7 +11,7 @@
 ## 目录约定
 
 - `docs/templates/`：六个平台各一个目录（`default.md` 为默认模板，同目录可放其他版本）与通用底稿，只放模板，不放生成稿。
-- `docs/<epic名>/`：与该 epic 同名对应的文档目录（底子文档、原始资料、决策日志）；`posts/drafts/`：每次观点的底稿；`posts/<日期>-<主题>/`：该观点的各平台成稿；`posts/README.md`：成稿索引。
+- `docs/<epic名>/`：与该 epic 同名对应的文档目录（底子文档、原始资料、决策日志）；`posts/<epic名>/`：与该 epic 同名对应的发帖资产目录（`底稿.md` + 各平台 `<platform>.md`），归档后保留为只读成稿库；`posts/README.md`：成稿索引（分组标题 `<YYYY-MM-DD>-<主题>（<epic名>）`，日期倒序）。
 - `context/`：过程记忆；模板与成稿不写入 context/。
 
 ## epic 约定
@@ -25,4 +25,4 @@
 ## 收尾自检
 
 - 文档改动后跑 `toolbox run docs-lint`、`toolbox run doc-refs`、`toolbox run docs-word-scan`。
-- 成稿核对：观点一致、无占位符、底稿标注不发布的内容未进入发帖稿、`posts/README.md` 链接存在。
+- 成稿核对：跑 `toolbox run post-check` 过机械项（头四行、来源与模板路径、占位符、索引格式与断链、字词）；观点一致与底稿标注不发布的内容未进入发帖稿仍人工核对。

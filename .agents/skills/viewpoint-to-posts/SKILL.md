@@ -21,8 +21,9 @@ description: 当用户给出一个观点并要求输出多平台发帖（小红�
 ## 命名约定
 
 - 一个观点 = 一个临时 epic；epic 名 = slug = 目录主题段，统一小写英文连字符（如 `midnight-ordinary-jobs`）。
-- 日期取用户审核通过当日 `<YYYY-MM-DD>`，贯穿底稿与平台稿目录。
-- 三处落点由这套命名派生：`docs/<epic名>/`（epic 文档）、`posts/drafts/<YYYY-MM-DD>-<slug>-底稿.md`（底稿）、`posts/<YYYY-MM-DD>-<slug>/`（平台稿）；`posts/README.md` 用 `<YYYY-MM-DD>-<主题>` 作分组标题。
+- 日期取用户审核通过当日 `<YYYY-MM-DD>`，记在每个成稿的 `更新` 行与 `posts/README.md` 分组标题。
+- 三处同名目录由这套命名派生：`docs/<epic名>/`（epic 文档）、`context/epics/<epic名>/`（过程记忆）、`posts/<epic名>/`（发帖资产）。`posts/<epic名>/底稿.md` 为该观点底稿，`posts/<epic名>/<platform>.md` 为各平台稿（platform 用平台目录名，如 `weibo`）；`posts/README.md` 用 `<YYYY-MM-DD>-<主题>（<epic名>）` 作分组标题，按日期倒序。
+- epic 归档后 `posts/<epic名>/` 保留为只读成稿库，同名不再复用；下一个观点新建 epic。
 - 不得在流程中途改名；若需改名，先按 `xiaolequ0825-docs` 同步 docs 索引与 context 挂载行，再继续。
 
 ## 流程
@@ -32,29 +33,29 @@ description: 当用户给出一个观点并要求输出多平台发帖（小红�
 3. 平台模板按目录组织：`docs/templates/<平台名>/default.md` 是该平台的默认模板，同目录可新增其他版本模板。读取选中平台目录下的模板（默认读目录内名为 default.md 的文件；用户指定版本则读对应文件），按模板结构逐平台写发帖预览。平台目录对应：小红书 `docs/templates/xiaohongshu/`、抖音 `docs/templates/douyin/`、微信公众号 `docs/templates/wechat-official-account/`、微博 `docs/templates/weibo/`、知乎 `docs/templates/zhihu/`、朋友圈 `docs/templates/wechat-moments/`。每个平台稿保留同一观点：事实一致、提炼一致；结构、篇幅、开头方式按平台模板调整，不把一份文案原样复制到各平台。
 4. 预览自检：对预览版本逐篇做字词、语法、语调三项核对，修正问题后随预览一并给出核对结论；不把底稿里标注「不发布」的内容写进任何平台预览。
 5. 用户审核：把底稿与各平台稿预览连同核对结论交用户审核；未通过则按用户反馈回到第 4 步迭代，通过后才进入落盘。
-6. 审核通过后落盘：原始资料原文写入 `docs/<epic名>/sources.md`，底子文档与决策日志写入 `docs/<epic名>/<epic名>.md`（与 `context/epics/<epic名>/` 同名对应）；底稿写入 `posts/drafts/<YYYY-MM-DD>-<slug>-底稿.md`；各平台稿写入 `posts/<YYYY-MM-DD>-<slug>/<platform>.md`，platform 使用平台目录名（如 `xiaohongshu`），每份稿头部写三行：`来源：<底稿相对路径>`、`平台：<平台名>`、`更新：<YYYY-MM-DD>`；更新 `posts/README.md`，在对应观点分组下列出平台稿链接与一句话定位。
-7. 收尾核对：底稿与各平台稿的观点一致；`posts/README.md` 的链接目标存在；底稿里「不发布的部分」没有写进任何发帖稿；成稿中不残留 `{{...}}` 占位符。
+6. 审核通过后落盘：原始资料原文写入 `docs/<epic名>/sources.md`，底子文档与决策日志写入 `docs/<epic名>/<epic名>.md`（与 `context/epics/<epic名>/` 同名对应）；底稿写入 `posts/<epic名>/底稿.md`；各平台稿写入 `posts/<epic名>/<platform>.md`，platform 使用平台目录名（如 `xiaohongshu`），每份稿头部写四行：`来源：<底稿相对路径>`、`平台：<平台名>`、`更新：<YYYY-MM-DD>`、`模板：<模板相对路径>`；更新 `posts/README.md`，在对应观点分组下列出底稿与平台稿链接与一句话定位。
+7. 收尾核对：跑 `toolbox run post-check` 覆盖机械项（头四行、来源与模板路径、占位符、`posts/README.md` 索引格式与断链、字词）；人工核对底稿与各平台稿的观点一致、底稿里「不发布的部分」没有写进任何发帖稿。
 
 ## 发布流程
 
 审核通过并落盘后进入发布环节。AI 不代发，只做发布前核对、交付与发布后的索引登记。
 
-1. 发布前核对：确认 `posts/<日期>-<主题>/` 下选中平台的稿齐全、每份头部三行完整；观点与底稿一致；无 `{{...}}` 占位符；底稿「不发布的部分」未进入任何平台稿；按 `docs-word-scan` 口径过一遍字词。
+1. 发布前核对：确认 `posts/<epic名>/` 下选中平台的稿齐全；跑 `toolbox run post-check` 核头四行、来源与模板路径、占位符、`posts/README.md` 索引与断链，并按 `docs-word-scan` 口径扫 `posts/` 字词；人工核对观点与底稿一致、底稿「不发布的部分」未进入任何平台稿。
 2. 交付发布：把成稿路径与正文交用户，由用户在各平台自行发布；AI 不执行发布动作。
 3. 发布后索引：在 `posts/README.md` 对应观点分组下登记发布状态——平台、发布日期、平台帖子链接（有则填）；链接目标须存在。
-4. 索引核对：确认 `posts/README.md` 分组内底稿与各平台稿链接可解析；`docs/<epic名>/` 下的底子文档与原始资料（写入时名为 sources.md）已在 `docs/README.md` 登记。
+4. 索引核对：跑 `toolbox run post-check` 确认 `posts/README.md` 分组内底稿与各平台稿链接可解析、条目格式与日期倒序合规；`docs/<epic名>/` 下的底子文档与原始资料（写入时名为 sources.md）已在 `docs/README.md` 登记。
 5. epic 收尾：发布状态登记完成后，用 `toolbox run devlog bp <epic名> "已完结：观点已落盘并发布"` 刷新断点为完结态；该 epic 为 `kind: temp`，按 AGENTS.md 约定走 `devlog archive` 物理归档（终态，不 reopen）。下一个观点新建 epic，不复用已归档目录。
 
 ## 索引条目格式
 
-`posts/README.md` 的每个观点分组固定用以下结构，标题为 `<YYYY-MM-DD>-<主题>`：
+`posts/README.md` 的每个观点分组固定用以下结构，标题为 `<YYYY-MM-DD>-<主题>（<epic名>）`；链接相对 `posts/` 目录，格式为 `<epic名>/<platform>.md`：
 
 ```markdown
 ### <YYYY-MM-DD>-<主题>（<epic名>）
 
-- 底稿：[<标题>](<底稿相对路径>) — 一句话定位
+- 底稿：[底稿](<epic名>/底稿.md) — 一句话定位
 - 平台稿：
-  - <平台名>：[<标题>](<稿件相对路径>) — 一句话定位
+  - <平台名>：[<平台名>](<epic名>/<platform>.md) — 一句话定位
 - 发布：<YYYY-MM-DD> ｜ <平台帖子链接（有则填）>
 ```
 
@@ -62,7 +63,7 @@ description: 当用户给出一个观点并要求输出多平台发帖（小红�
 
 ## 输出约定
 
-- 预览阶段只在对话中给出，不写入 `posts/`；用户审核通过后，原始资料与底子文档落 `docs/<epic名>/`，底稿落 `posts/drafts/`，平台稿落 `posts/<日期>-<主题>/`。
+- 预览阶段只在对话中给出，不写入 `posts/`；用户审核通过后，原始资料与底子文档落 `docs/<epic名>/`，底稿与平台稿同落 `posts/<epic名>/`。
 - 正文平实，不用官腔和口语；不写价格、合同类用词，不写免责推责表述。
 - `docs/` 只放模板与索引，不写生成稿；过程记忆写 `context/`，不写进发帖稿。
 
