@@ -19,4 +19,4 @@ kind: temp
 - 决策过程归档于挂载文档「决策日志」，本文件不重抄。
 
 ## 断点
-- [断点] 下一步：等用户审核微博预览（底稿+微博稿+字词语法语调核对结论），通过后落盘并登记 posts/README.md
+- [断点] 下一步：等用户审核微博预览（模板默认取 docs/templates/weibo/default.md），通过后按命名约定落盘并登记 posts/README.md，发布后走 epic 收尾归档

@@ -12,7 +12,7 @@ description: 本仓文档体系路由与门禁：docs/ 各域职责定位、docs
 
 | 域 | 路径 | 内容定位 |
 |---|---|---|
-| templates（模板域） | `docs/templates/` | 六个平台发帖模板与通用感悟底稿，只放模板不放生成稿 |
+| templates（模板域） | `docs/templates/` | 六个平台各一目录（目录内默认模板名为 default.md，可并列其他版本）与通用感悟底稿，只放模板不放生成稿 |
 | posts（epic 文档域） | `docs/posts/` | 分支定位底子文档与决策日志 |
 | <epic名>（epic 文档域） | `docs/<epic名>/` | 与 `context/epics/<epic名>/` 同名对应：底子文档（含决策日志）+ 原始资料 sources.md |
 

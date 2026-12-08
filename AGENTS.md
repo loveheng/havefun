@@ -10,7 +10,7 @@
 
 ## 目录约定
 
-- `docs/templates/`：六个平台模板与通用底稿，只放模板，不放生成稿。
+- `docs/templates/`：六个平台各一个目录（`default.md` 为默认模板，同目录可放其他版本）与通用底稿，只放模板，不放生成稿。
 - `docs/<epic名>/`：与该 epic 同名对应的文档目录（底子文档、原始资料、决策日志）；`posts/drafts/`：每次观点的底稿；`posts/<日期>-<主题>/`：该观点的各平台成稿；`posts/README.md`：成稿索引。
 - `context/`：过程记忆；模板与成稿不写入 context/。
 

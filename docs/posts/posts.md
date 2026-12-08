@@ -9,7 +9,7 @@ updated: 2026-12-08
 
 ## 分工
 
-- 模板：`docs/templates/` 六个平台模板与通用感悟底稿，只放模板不放生成稿。
+- 模板：`docs/templates/` 六个平台各一目录（`default.md` 为默认模板，可并列其他版本）与通用感悟底稿，只放模板不放生成稿。
 - 流程：`.agents/skills/viewpoint-to-posts/SKILL.md`——平台选择 → 底稿/预览 → 字词语法语调核对 → 用户审核 → 落盘 → 发布流程 → 索引维护。
 - 成稿：`posts/drafts/` 底稿、`posts/<日期>-<主题>/` 平台稿、`posts/README.md` 索引。
 - 过程记忆：`context/`，模板与成稿不写入。
