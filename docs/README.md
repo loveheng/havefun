@@ -24,6 +24,14 @@ updated: 2026-12-08
 
 - [观点转多平台发帖（分支定位）](posts/posts.md) — posts epic 底子文档：模板/流程/成稿分工与决策日志
 
+## skills/（skill 索引数据域）
+
+- [项目 Skill 索引](skills/README.md) — project-local skill 清单（名称/用途/触发），规范见 `.agents/skills/xiaolequ0825-index/SKILL.md`
+
+## book-t2s/（epic 文档域）
+
+- [繁体书转简体：底子文档](book-t2s/book-t2s.md) — Epic 底子文档：繁转简评估与流程决策
+
 ## midnight-ordinary-jobs/（epic 文档域）
 
 > 与 `context/epics/midnight-ordinary-jobs/` 同名对应：底子文档、原始资料与决策日志都在本目录。
