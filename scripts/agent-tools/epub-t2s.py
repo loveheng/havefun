@@ -7,57 +7,92 @@
       原文与成稿逐段对齐，凡转换器做过选择的位置（一简对多繁）标 ⚠，导出校对清单。
 转换整个文件内容是安全的: OpenCC 只改 CJK 字符, ASCII 标签名/属性名不受影响。
 """
-import sys, zipfile, shutil, tempfile, os, re, difflib
+import sys, zipfile, shutil, tempfile, os, re, difflib, argparse
 from opencc import OpenCC
 
 cc = OpenCC('tw2sp')
+rev = OpenCC('s2t')  # 用于残留判定: 简体字经 s2t 后仍回到自身 → 已是简体/共用
 s2t = OpenCC('s2t')
+t2s = OpenCC('t2s')  # 语义级比较: 异体字(爲/爲)折叠为同一简体, 用字选择(著/着)保留差异
 
 def plain_of(z, name):
     return re.sub(r'<[^>]+>', '', z.read(name).decode('utf-8'))
 
-def verify(orig_epub, conv_epub, report_path):
-    """逐段对齐原文与成稿，导出转换器做过选择的差异点清单"""
+def _is_drift(o_frag, c_frag):
+    """对齐漂移伪影判定：任一侧无 CJK（纯标点/空格/空串），或 CJK 字符多重集相同（纯错位）"""
+    def cjk(s):
+        return sorted(ch for ch in s if '\u4e00' <= ch <= '\u9fff')
+    if not cjk(o_frag) or not cjk(c_frag):
+        return True
+    if o_frag != c_frag and cjk(o_frag) == cjk(c_frag):
+        return True
+    return False
+
+def verify(orig_epub, conv_epub, report_path, glossary_dir=None):
+    """原文与成稿逐句对齐，导出待复核差异清单（滤对齐伪影与词表已解释项）"""
     rows = []
     ambiguous = 0
+    known = []
+    if glossary_dir and os.path.isdir(glossary_dir):
+        for fn in ('tier0-通用.tsv', 'tier1-通用.tsv', 'tier2-通用.tsv'):
+            known += [(o, t) for _, o, t in load_tsv(os.path.join(glossary_dir, fn), 0)]
+        bdir = os.path.join(glossary_dir, 'books')
+        if os.path.isdir(bdir):
+            for fn in os.listdir(bdir):
+                if fn.endswith('.tsv'):
+                    known += [(o, t) for _, o, t in load_tsv(os.path.join(bdir, fn), 0)]
+    def explained(o_frag, c_frag):
+        """该差异是否只是某个已知词表替换的局部切片（碎片与词条任一方向包含即算）"""
+        for s, d in known:
+            # 碎片可能来自繁体原文 → 用 s2t 取源的繁体形态一起比对
+            s_trad = s2t.convert(s)
+            if (s in o_frag or o_frag in s or o_frag in s_trad) and (d in c_frag or c_frag in d):
+                return True
+        return False
     with zipfile.ZipFile(orig_epub) as zo, zipfile.ZipFile(conv_epub) as zc:
         names = sorted(n for n in zo.namelist() if n.endswith(('.xhtml', '.html')))
         for n in names:
             orig = plain_of(zo, n)
             conv = plain_of(zc, n)
-            for para in orig.split('\n'):
-                pass
-            # 逐段 diff（按句号/换行分段，控制 SequenceMatcher 规模）
             op = re.split(r'(?<=[。！？\n])', orig)
             cp = re.split(r'(?<=[。！？\n])', conv)
-            if len(op) != len(cp):
-                sm = difflib.SequenceMatcher(None, orig, conv, autojunk=False)
-                ops = [(a, b, c, d) for tag, a, b, c, d in sm.get_opcodes() if tag != 'equal']
-                seg_o, seg_c = orig, conv
-            else:
-                seg_o, seg_c, ops = '', '', []
-                for so, sc in zip(op, cp):
-                    sm = difflib.SequenceMatcher(None, so, sc, autojunk=False)
-                    for tag, a, b, c, d in sm.get_opcodes():
-                        if tag != 'equal':
-                            ops.append((a, b, c, d))
-                            seg_o, seg_c = so, sc
-                if not ops:
-                    continue
-            for a, b, c, d in ops[:200]:
-                o_frag, c_frag = seg_o[a:b], seg_c[c:d]
-                ctx = seg_o[max(0, a-15):b+15].strip()
-                # 高危判定: 成稿字回转繁体后回不到原字 → 转换器做了消歧选择
-                flag = '⚠' if s2t.convert(c_frag) != o_frag.replace('\n', '') else ' '
-                if flag == '⚠':
+            # 句数不一致（跨句改写）时退化为整文件 diff，其余逐句对齐
+            pairs = [(orig, conv)] if len(op) != len(cp) else list(zip(op, cp))
+            for so, sc in pairs:
+                sm = difflib.SequenceMatcher(None, so, sc, autojunk=False)
+                for tag, a, b, c, d in sm.get_opcodes():
+                    if tag == 'equal':
+                        continue
+                    o_frag, c_frag = so[a:b], sc[c:d]
+                    if _is_drift(o_frag, c_frag):
+                        continue
+                    if explained(o_frag, c_frag):
+                        continue
+                    ctx = so[max(0, a-15):b+15].strip()
+                    # 语义级判定: 只比 CJK 部分——标点/异体字差异不算复核项,
+                    # 真正的用字选择(著→着)与漏网译名(克罗埃西亚)仍会标出
+                    o_cjk = ''.join(ch for ch in o_frag if '\u4e00' <= ch <= '\u9fff')
+                    c_cjk = ''.join(ch for ch in c_frag if '\u4e00' <= ch <= '\u9fff')
+                    if t2s.convert(o_cjk) == t2s.convert(c_cjk):
+                        continue  # 机械转换/标点差异, 无需复核
                     ambiguous += 1
-                rows.append((flag, n.split('/')[-1], ctx, o_frag, c_frag))
+                    rows.append(('⚠', n.split('/')[-1], ctx, o_frag, c_frag))
     with open(report_path, 'w', encoding='utf-8') as f:
-        f.write(f"# 校对清单：{os.path.basename(orig_epub)}\n\n"
-                f"差异点 {len(rows)} 处，其中高危（一简对多繁消歧选择）{ambiguous} 处。\n\n"
-                f"| ⚠ | 文件 | 上下文 | 原文 | 成稿 |\n|---|---|---|---|---|\n")
+        # 按词对聚合: 同一(原文→成稿)模式只留一条, 附频次与最多 2 个代表上下文
+        groups = {}
         for flag, fn, ctx, o, c in rows:
-            f.write(f"| {flag} | {fn} | {ctx} | {o} | {c} |\n")
+            g = groups.setdefault((o, c), {'n': 0, 'files': set(), 'ctx': []})
+            g['n'] += 1
+            g['files'].add(fn)
+            if len(g['ctx']) < 2:
+                g['ctx'].append(ctx)
+        f.write(f"# 校对清单：{os.path.basename(orig_epub)}\n\n"
+                f"待复核 {len(rows)} 处，聚合为 {len(groups)} 种模式（一简对多繁消歧选择，"
+                f"已滤机械转换/对齐伪影/词表已解释项），按频次降序。\n\n"
+                f"| 频次 | 原文 | 成稿 | 涉及文件 | 上下文示例 |\n|---|---|---|---|---|\n")
+        for (o, c), g in sorted(groups.items(), key=lambda x: -x[1]['n']):
+            files = ','.join(sorted(g['files'])[:3])
+            f.write(f"| {g['n']} | {o} | {c} | {files} | {' ┃ '.join(g['ctx'])} |\n")
     print(f"verify: {len(rows)} diffs, {ambiguous} ambiguous → {report_path}")
 
 def load_tsv(path, default_tier=0):
@@ -238,6 +273,32 @@ def check(glossary_dir):
     print("check: 词表一致性通过")
     return 0
 
+def meta_check(epub):
+    """检查 OPF 元数据（dc:title/dc:creator）与文件名中的繁体残留"""
+    import xml.etree.ElementTree as ET
+    resid = lambda s: ''.join(ch for ch in s if '\u4e00' <= ch <= '\u9fff' and cc.convert(ch) != ch)
+    problems = []
+    with zipfile.ZipFile(epub) as z:
+        opfs = [n for n in z.namelist() if n.endswith('.opf')]
+        for n in opfs:
+            root = ET.fromstring(z.read(n))
+            ns = {'dc': 'http://purl.org/dc/elements/1.1/'}
+            for tag in ('title', 'creator'):
+                for el in root.findall('.//dc:' + tag, ns):
+                    t = (el.text or '').strip()
+                    if resid(t):
+                        problems.append(f"{n} <dc:{tag}>: 「{t}」繁体残留: {resid(t)}")
+    fname = os.path.basename(epub)
+    if resid(fname):
+        problems.append(f"文件名「{fname}」繁体残留: {resid(fname)}")
+    if problems:
+        for p in problems:
+            print("⚠", p)
+        print(f"meta: {len(problems)} 项待处理")
+        return 1
+    print(f"meta: {os.path.basename(epub)} 元数据与文件名无繁体残留")
+    return 0
+
 def residual_trad(text):
     """统计文本中残留繁体字（在 tw2sp 下仍会被转换的字）"""
     res = {}
@@ -246,37 +307,48 @@ def residual_trad(text):
             res[ch] = text.count(ch)
     return res
 
-def main():
-    if '--check' in sys.argv:
-        gdir = sys.argv[sys.argv.index('--glossary-dir') + 1] if '--glossary-dir' in sys.argv else os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'glossaries', 't2s')
-        sys.exit(check(gdir))
-    if '--discover' in sys.argv:
-        di = sys.argv.index('--discover')
-        gdir = sys.argv[sys.argv.index('--glossary-dir') + 1] if '--glossary-dir' in sys.argv else os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'glossaries', 't2s')
-        book = sys.argv[sys.argv.index('--book') + 1] if '--book' in sys.argv else None
-        min_freq = int(sys.argv[sys.argv.index('--min-freq') + 1]) if '--min-freq' in sys.argv else 3
-        discover(sys.argv[1], gdir, book, min_freq=min_freq)
-        return
-    if '--post' in sys.argv:
-        pi = sys.argv.index('--post')
-        dst = sys.argv[pi + 1]
-        gdir = sys.argv[sys.argv.index('--glossary-dir') + 1] if '--glossary-dir' in sys.argv else os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'glossaries', 't2s')
-        book = sys.argv[sys.argv.index('--book') + 1] if '--book' in sys.argv else None
-        t2r = sys.argv[sys.argv.index('--tier2-report') + 1] if '--tier2-report' in sys.argv else None
-        post_process(sys.argv[1], dst, gdir, book, t2r)
-        return
-    if '--verify' in sys.argv:
-        vi = sys.argv.index('--verify')
-        conv = sys.argv[vi + 1]
-        report = sys.argv[sys.argv.index('--report') + 1] if '--report' in sys.argv else conv.rsplit('.epub', 1)[0] + '-校对清单.md'
-        verify(sys.argv[1], conv, report)
-        return
-    src, dst = sys.argv[1], sys.argv[2]
-    sample = None
-    if '--sample' in sys.argv:
-        sample = int(sys.argv[sys.argv.index('--sample') + 1])
+DEFAULT_GLOSSARY_DIR = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+    'glossaries', 't2s')
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description='EPUB 繁转简流水线（转换/校验/后处理/挖掘/登记检查）')
+    ap.add_argument('src', nargs='?', help='输入 EPUB（check 模式不需要）')
+    ap.add_argument('dst', nargs='?', help='输出 EPUB（convert/post 需要）')
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument('--sample', type=int, metavar='N', help='convert: 只转第 N 个文档抽样')
+    mode.add_argument('--verify', metavar='CONV', help='校验: 对比原文与成稿，产出校对清单')
+    mode.add_argument('--post', metavar='DST', help='后处理: 词表替换 + 标点规范化')
+    mode.add_argument('--discover', action='store_true', help='候选挖掘: 高频 n-gram → 随书词表草稿')
+    mode.add_argument('--check', action='store_true', help='词表一致性校验')
+    mode.add_argument('--meta', metavar='EPUB', help='元数据/文件名繁体残留检查')
+    ap.add_argument('--report', help='verify: 校对清单输出路径')
+    ap.add_argument('--glossary-dir', default=DEFAULT_GLOSSARY_DIR, help='词表目录')
+    ap.add_argument('--book', help='post/discover: 随书词表名（glossaries/t2s/books/<名>.tsv）')
+    ap.add_argument('--tier2-report', help='post: T2 复核清单输出路径')
+    ap.add_argument('--min-freq', type=int, default=3, help='discover: 最低词频')
+    a = ap.parse_args(argv)
+
+    def need_src():
+        if not a.src:
+            ap.error('该模式需要输入 EPUB 路径')
+    if a.check:
+        return check(a.glossary_dir)
+    if a.meta:
+        return meta_check(a.meta)
+    need_src()
+    if a.verify:
+        report = a.report or (a.verify.rsplit('.epub', 1)[0] + '-校对清单.md')
+        return verify(a.src, a.verify, report, a.glossary_dir)
+    if a.post:
+        return post_process(a.src, a.post, a.glossary_dir, a.book, a.tier2_report)
+    if a.discover:
+        return discover(a.src, a.glossary_dir, a.book, min_freq=a.min_freq)
+    # 默认: 全量/抽样转换
+    if not a.dst:
+        ap.error('转换模式需要输出 EPUB 路径')
     tmp = tempfile.mkdtemp()
-    with zipfile.ZipFile(src) as z:
+    with zipfile.ZipFile(a.src) as z:
         z.extractall(tmp)
     roots = []
     for root, _, files in os.walk(tmp):
@@ -284,7 +356,7 @@ def main():
             if f.endswith(('.xhtml', '.html', '.opf', '.ncx')):
                 roots.append(os.path.join(root, f))
     roots.sort()
-    targets = roots if sample is None else [roots[sample]]
+    targets = roots if a.sample is None else [roots[a.sample]]
     total_res = {}
     for p in targets:
         with open(p, encoding='utf-8') as fh:
@@ -292,7 +364,7 @@ def main():
         out = cc.convert(content)
         with open(p, 'w', encoding='utf-8') as fh:
             fh.write(out)
-        if sample is not None:
+        if a.sample is not None:
             plain = re.sub(r'<[^>]+>', '', out)
             for k, v in residual_trad(plain).items():
                 total_res[k] = total_res.get(k, 0) + v
@@ -302,9 +374,9 @@ def main():
         print(sorted(total_res.items(), key=lambda x: -x[1])[:50])
     else:
         print("residual traditional chars: 0")
-    if sample is None:
+    if a.sample is None:
         # mimetype 必须第一个且不压缩
-        with zipfile.ZipFile(dst, 'w') as z:
+        with zipfile.ZipFile(a.dst, 'w') as z:
             z.write(os.path.join(tmp, 'mimetype'), 'mimetype', compress_type=zipfile.ZIP_STORED)
             for root, _, files in os.walk(tmp):
                 for f in files:

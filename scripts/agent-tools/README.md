@@ -15,3 +15,21 @@
   - 新工具首次登记 = 引入新能力，需用户确认
   - guard 类（trigger≠manual）必须带 --self-test 金丝雀
   - 已有散放脚本按 agent-toolbox「散乱脚本治理」收编：评估 → 合规化 → check 入池 → 原址清理
+
+## epub-t2s.py — EPUB 繁转简流水线（登记豁免）
+
+配套测试：`test_epub_t2s.py`（unittest，直接运行）。词表资产：`glossaries/t2s/`。
+
+```bash
+python3 scripts/agent-tools/epub-t2s.py <原书.epub> <成稿.epub>          # 转换
+python3 scripts/agent-tools/epub-t2s.py <原书.epub> --verify <成稿.epub>  # 回转校验→校对清单
+python3 scripts/agent-tools/epub-t2s.py <原书.epub> --post <成稿.epub> --book <书名>  # 词表+标点后处理
+python3 scripts/agent-tools/epub-t2s.py <原书.epub> --discover --book <书名>          # 译名候选挖掘
+python3 scripts/agent-tools/epub-t2s.py --check                          # 词表一致性校验
+python3 scripts/agent-tools/epub-t2s.py --meta <成稿.epub>               # 元数据/文件名繁体残留检查
+```
+
+**登记豁免说明**：本工具依赖第三方库 OpenCC（`pip3 install --user --break-system-packages
+opencc-python-reimplemented`），不满足 toolbox 登记门禁的「仅标准库」要求，故不走
+`toolbox check` 登记，仅作项目内自用工具维护。若元工具未来支持头部 `deps:` 依赖
+声明，可补齐登记。
