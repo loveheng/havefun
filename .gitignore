@@ -1,3 +1,5 @@
 context/CURRENT
 .~lock.*
 *.bp.lock
+__pycache__/
+*.pyc

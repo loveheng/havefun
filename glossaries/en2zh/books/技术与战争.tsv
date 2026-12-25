@@ -1,0 +1,831 @@
+# 随书术语表：技术与战争（Technology and War, Martin van Creveld）
+# 用途：翻译前置约束（en→zh），翻译按此统一；机检据此查术语零命中
+# 体例：英文源词<TAB>中文目标；专名与术语混排，多义词用精确词组避免误伤
+# 审定：AI 起草，用户终审（2026-12-25 起草）
+technology	技术
+military technology	军事技术
+weapon system	武器系统
+weapon systems	武器系统
+hardware	硬件
+military hardware	军事装备
+know how	专门知识
+Age of Tools	工具时代
+Age of Machines	机器时代
+Age of Systems	系统时代
+Age of Automation	自动化时代
+field warfare	野战
+siege warfare	攻城战
+fortress warfare	要塞战
+field fortifications	野战工事
+caltrop	铁蒺藜
+cheveaux de frise	拒马
+curtain wall	城墙
+crenelation	垛口
+parapet	胸墙
+machicolation	突堞
+donjon	主堡
+sally port	出击口
+flanking towers	侧翼塔楼
+escalade	攀城
+ram	攻城槌
+bore	攻城钻
+siege tower	攻城塔
+scaling ladder	云梯
+mining	坑道作业
+ballista	弩炮
+catapult	弹射器
+mangonel	抛石机
+trebuchet	配重投石机
+arbalest	劲弩
+mechanical artillery	机械炮
+siege train	攻城器械纵列
+limes	边墙
+Crecy	克雷西
+Agincourt	阿金库尔
+Hannibal	汉尼拔
+Caledonians	喀里多尼亚人
+Hadrian	哈德良
+Jericho	耶利哥
+Palestine	巴勒斯坦
+Assyrian	亚述
+Judea	犹地亚
+Kingdom of Israel	以色列王国
+Pericles	伯里克利
+Piraeus	比雷埃夫斯
+Rhodes	罗得岛
+Pergamon	帕加马
+Hero	希罗
+Syracuse	锡拉库萨
+Uziah	乌西雅
+Chronicles	《历代志》
+Archidamas	阿希达穆斯
+Heracles	赫拉克勒斯
+Edward III	爱德华三世
+Demetrius Poliorcetes	围城者德米特里
+naval warfare	海战
+the infrastructure of war	战争的基础设施
+logistics	后勤
+intelligence	情报
+operations	战役
+strategy	战略
+tactics	战术
+command	指挥
+organization	组织
+mobility	机动性
+tactical mobility	战术机动
+strategic mobility	战略机动
+shock and fire	突击与火力
+missile weapons	投射武器
+shock-oriented	以突击为主的
+long-range weapons	远程武器
+infantry	步兵
+heavy infantry	重装步兵
+light infantry	轻步兵
+cavalry	骑兵
+heavy cavalry	重骑兵
+light cavalry	轻骑兵
+horse archers	骑射手
+archers	弓箭手
+bowmen	弓手
+foot soldiers	徒步士兵
+phalanx	方阵
+phalangists	方阵兵
+legion	军团
+legionaries	军团兵
+auxiliaries	辅助部队
+auxilliary arm	辅助兵种
+peltasts	轻盾兵
+hoplites	重甲步兵
+mercenaries	雇佣兵
+Greek mercenaries	希腊雇佣兵
+chariot	战车
+light chariot	轻型战车
+oxcart	牛车
+sledge	滑橇
+rollers	滚木
+composite bow	复合弓
+composite reflex bow	复合反曲弓
+simple bow	单体弓
+longbow	长弓
+crossbow	弩
+sling	投石索
+mace	钉头锤
+battle-ax	战斧
+halberd	戟
+dagger	匕首
+sword	剑
+spear	矛
+pike	长矛
+lance	骑枪
+javelin	标枪
+dart	投镖
+sword-and-buckler men	剑盾兵
+body armor	护身甲
+scale armor	鳞甲
+mail	锁子甲
+plate armor	板甲
+helmet	头盔
+shield	盾
+greaves	护胫
+stirrup	马镫
+high saddle	高马鞍
+horseshoe	马蹄铁
+cataphracts	具装骑兵
+knights	骑士
+chivalry	骑士制度
+the age of chivalry	骑士时代
+warrior aristocracies	军事贵族
+mechanical engines	机械装置
+Greek fire	希腊火
+iron-smelting	炼铁
+blast ovens	高炉
+gunpowder revolution	火药革命
+edged weapons	冷兵器
+firearms	火器
+gunpowder	火药
+musket	火枪
+muzzle-loading flintlock musket	前装燧发火枪
+breech-loading rifle	后装步枪
+Industrial Revolution	工业革命
+irrational technology	非理性技术
+automated war	自动化战争
+cybernetics	控制论
+feedback	反馈
+the invention of invention	发明的发明
+the rise of professionalism	职业化的兴起
+make-believe war	拟真战争
+real war	真实战争
+indirect approach	间接路线
+neolithic revolution	新石器革命
+paleolithic	旧石器时代
+mesolithic	中石器时代
+neolithic	新石器时代
+prehistory	史前时代
+sedentary peoples	定居民族
+nomads	游牧民族
+hydraulic civilizations	水利文明
+steppes	草原地带
+antiquity	古代
+Middle Ages	中世纪
+high Middle Ages	中世纪盛期
+Crusades	十字军东征
+Old World	旧大陆
+Eurasian continent	欧亚大陆
+Asia Minor	小亚细亚
+Anatolia	安纳托利亚
+Hellenistic	希腊化
+Sumer	苏美尔
+Sumerian	苏美尔
+Egyptian New Kingdom	埃及新王国
+New Egyptian Kingdom	埃及新王国
+Egyptian Middle Kingdom	埃及中王国
+Hyksos	喜克索斯人
+shepherd-kings	牧人王
+Canaanites	迦南人
+Hebrews	希伯来人
+Persians	波斯人
+Vedic India	吠陀时代的印度
+Mamluks	马穆鲁克
+Byzantines	拜占庭人
+Greeks	希腊人
+Romans	罗马人
+Carthaginians	迦太基人
+Gauls	高卢人
+Cretans	克里特人
+Nubians	努比亚人
+Britons	不列颠人
+Macedonian	马其顿
+Franks	法兰克人
+Huns	匈人
+Mongols	蒙古人
+Germans	日耳曼人
+Saracen	撒拉森
+Moslems	穆斯林
+Parthian	帕提亚人
+Xenophon	色诺芬
+Polybius	波利比乌斯
+Julius Caesar	尤利乌斯·恺撒
+Josephus	约瑟夫斯
+Homer	荷马
+Epic of Gilgamesh	《吉尔伽美什史诗》
+Book of Judges	《士师记》
+Alexander the Great	亚历山大大帝
+Justinian	查士丁尼
+Belisarius	贝利撒留
+battle of Adrianople	阿德里安堡会战
+Poitiers	普瓦捷
+Hastings	黑斯廷斯
+William the Conqueror	征服者威廉
+Richard Coeur de Lion	狮心王理查
+Arsouf	阿尔苏夫
+Carrhae	卡莱
+Philip Augustus	腓力·奥古斯都
+Vegetius	韦格蒂乌斯
+Machiavelli	马基雅维利
+Maurice of Nassau	拿骚的毛里茨
+Gustavus Adolphus	古斯塔夫·阿道夫
+Chevalier de Folard	弗拉尔骑士
+Gonsalvo de Córdoba	贡萨洛·德·科尔多瓦
+Schlieffen	施里芬
+Hegel	黑格尔
+Marx	马克思
+Engels	恩格斯
+Liddell Hart	利德尔·哈特
+Archimedes	阿基米德
+Leonardo	列奥纳多
+James Watt	瓦特
+battle of Cannae	坎尼会战
+War of the Austrian Succession	奥地利王位继承战争
+Trojan War	特洛伊战争
+messengers	信使
+homing pigeons	信鸽
+optical telegraph	光学电报
+relay	驿传
+sundial	日晷
+water clock	水钟
+clepsydra	漏刻
+baggage	辎重
+fodder	饲草
+firewood	薪柴
+shoulder-harness	肩式挽具
+papyrus	纸莎草纸
+itineraria	行程指南
+tabula peutingeriana	波伊廷格地图
+Herodotus	希罗多德
+Xerxes	薛西斯
+Thermopylae	温泉关
+Antiochus III	安条克三世
+Rapha	拉菲亚
+Austerlitz	奥斯特里茨
+Coronea	科罗尼亚
+Agesilaus	阿格西劳斯
+Anna Comnena	安娜·科穆宁娜
+Pompey	庞培
+Crassus	克拉苏
+Parthia	帕提亚
+Cynoscephalae	库诺斯克法莱
+Froissart	弗鲁瓦萨尔
+Parthenon	帕特农神庙
+Berenhorst	贝伦霍斯特
+von Bulow	冯·比洛
+Jomini	若米尼
+Clausewitz	克劳塞维茨
+canoe	独木舟
+raft	木筏
+Mesopotamia	美索不达米亚
+junks	戎克船
+galley	桨帆船
+cog	柯克船
+hulk	胡尔克船
+Caligula	卡利古拉
+Alexandria	亚历山大里亚
+rudder	舵
+steering oars	操舵桨
+freeboard	干舷
+seapower	海权
+Marcellus	马尔克卢斯
+Tyre	提尔
+seaworthiness	适航性
+Vasco da Gama	瓦斯科·达·伽马
+monsoon	季风
+periplous	环航记
+compass	罗盘
+dead reckoning	航位推算
+blockade	封锁
+Peloponnesian war	伯罗奔尼撒战争
+Corinth	科林斯
+trireme	三列桨战舰
+corvus	乌鸦吊桥
+Marcus Agrippa	马尔库斯·阿格里帕
+grappling hooks	抓钩
+amphibious operations	两栖作战
+landing craft	登陆艇
+sambuca	萨布卡
+Actium	亚克兴
+Antonius	安东尼
+Liburnian	利布尔尼亚型
+dromon	德罗蒙
+lateen sail	三角帆
+square sail	方帆
+Crete	克里特
+Cyprus	塞浦路斯
+Phoenician	腓尼基
+shell construction	壳体结构
+skeleton construction	骨架结构
+Lepanto	勒班陀
+Ottoman	奥斯曼
+Genoese	热那亚
+Papal	教皇国
+clinker-built	叠接式船壳
+keel	龙骨
+Scandinavians	斯堪的纳维亚人
+Iceland	冰岛
+Greenland	格陵兰
+longship	长船
+sternpost	船尾柱
+tiller	舵柄
+merchantmen	商船
+Sluys	斯勒伊斯
+mizzenmast	后桅
+Celtic	凯尔特
+Tiberius	提比略
+Baltic	波罗的海
+Alfred the Great	阿尔弗雷德大帝
+Norsemen	诺斯人
+Black Sea	黑海
+Illiad	《伊利亚特》
+Achilles	阿喀琉斯
+rabbis	拉比
+Jewish Talmud	《塔木德》
+sabbath	安息日
+Michelangelo	米开朗基罗
+Bernini	贝尼尼
+Puget	皮热
+Colbert	柯尔贝尔
+Louis XIV	路易十四
+Mary Rose	玛丽·罗斯号
+Vasa	瓦萨号
+Chanson de Roland	《罗兰之歌》
+scythed chariots	镰刀战车
+Paris	帕里斯
+Ariosto	阿里奥斯托
+Cervantes	塞万提斯
+Shakespeare	莎士比亚
+Milton	弥尔顿
+barbed wire	铁丝网
+torpedoes	鱼雷
+submarine	潜艇
+Lateran Council	拉特兰会议
+dumdum bullet	达姆弹
+napalm	凝固汽油弹
+stinkbombs	臭气弹
+Sun Tzu	孙子
+dao	道
+ambush	伏击
+feigned retreat	佯退
+Carolingian	加洛林
+minstrels	吟游诗人
+Patton	巴顿
+Jodphat	约塔帕塔
+Medusa	美杜莎
+Mirage	幻影
+Walter Gropius	格罗皮乌斯
+Mies van der Rohe	密斯·凡·德·罗
+Louis IX	路易九世
+Damietta	达米埃塔
+Joinville	若安维尔
+Albert Speer	阿尔伯特·施佩尔
+Hitler	希特勒
+Stuka	斯图卡
+deterrence	威慑
+attack helicopter	攻击直升机
+gunpowder	火药
+black powder	黑火药
+touchhole	火门
+grenades	手榴弹
+Roger Bacon	罗吉尔·培根
+cryptogram	密码文
+block-printing	雕版印刷
+Welsh	威尔士人
+handguns	手持枪械
+arquebus	火绳钩枪
+ramrod	通条
+firelock	火绳枪机
+wheel lock	簧轮枪机
+flintlock	燧发枪机
+snaphance	燧发枪
+musket	火枪
+forked rest	叉架
+bayonet	刺刀
+Marechal de Saxe	萨克斯元帅
+amusette	阿缪泽特重型火枪
+Metz	梅斯
+Florence	佛罗伦萨
+bombards	臼炮
+corned powder	粒状火药
+leather gun	皮革炮
+wall-crackers	破墙炮
+Frederick the Great	腓特烈大帝
+Gribeauval	格里博瓦尔
+horse artillery	骑炮兵
+Charles VIII	查理八世
+chain ammunition	链弹
+grapeshot	葡萄弹
+canister	霰弹筒
+roundshot	实心弹
+battle of Ré	雷岛会战
+Habsburgs	哈布斯堡家族
+Dukes of Burgundy	勃艮第公爵
+Pavia	帕维亚
+Francis I	弗朗索瓦一世
+Charles V	查理五世
+Marignano	马里尼亚诺
+coup de grâce	致命一击
+drill	操练
+Spinola	斯皮诺拉
+Marlborough	马尔伯勒
+Précis de l'art de la guerre	《战争艺术概论》
+Fontenoy	丰特努瓦
+demi-pikes	半长矛
+Martinet	马蒂内
+Frederick Wilhelm	腓特烈·威廉
+Larrey	拉雷
+cuirassier	胸甲骑兵
+Waterloo	滑铁卢
+Cromwell	克伦威尔
+Ziethen	齐滕
+Murat	缪拉
+Borodino	博罗季诺
+Montesquieu	孟德斯鸠
+Henry VIII	亨利八世
+Johan of Nassau	约翰·拿骚
+Maurice of Saxe	萨克森的毛里茨
+Epaminondas	埃帕米农达
+oblique order	斜线阵
+Theban	底比斯
+Grande Armée	大军团
+belfry	钟楼
+Crònica di Pisa	《比萨编年史》
+Pietra Buona	彼得拉博纳
+Chartres	沙特尔
+Arras	阿拉斯
+war of Chiogga	基奥贾战争
+boulevards	宽射界壕道
+rampiring	夯土衬墙
+roundel	圆台堡
+Albrecht Duerer	阿尔布雷希特·丢勒
+embrasure	炮眼
+casemate	穹窖炮位
+The Prince	《君主论》
+Pisan rampart	比萨壁垒
+Padua	帕多瓦
+unholy Alliance	同盟
+Antonio da Sangallo	安东尼奥·达·桑迦洛
+Michele di Sanmicheli	米凯莱·迪·圣米凯利
+Santhia	桑蒂亚
+Piedmont	皮埃蒙特
+bastion	棱堡
+Francesco Paciotto da Urbino	弗朗切斯科·帕乔托·达·乌尔比诺
+Turin	都灵
+Low Countries	低地国家
+Dutch Revolt	荷兰起义
+outworks	外围工事
+ravelins	三角堡
+redoubts	多面堡
+lunettes	月堡
+tenailles	钳堡
+counterguards	护墙
+hornworks	角堡
+crownworks	王冠堡
+covered roads	掩道
+fausse brayes	假坡道
+scarp	内崖
+counterscarp	外崖
+Tristram Shandy	《项狄传》
+Coehorn	科恩霍恩
+Vauban	沃邦
+vallation	环垒
+countervallation	反环垒
+countermining	反坑道
+religious wars	宗教战争
+Neuss	诺伊斯
+Charles the Bold	大胆查理
+Riga	里加
+Milazzo	米拉佐
+Mons	蒙斯
+Huy	于伊
+Puysegur	普伊塞居尔
+burghers	城市市民
+Wallenstein	华伦斯坦
+brigandry	盗匪行径
+Antwerp	安特卫普
+balance of power	势力均衡
+combatants	战斗人员
+noncombatants	非战斗人员
+ultima ratio regis	国王的最后论据
+Francis Bacon	弗朗西斯·培根
+scutagium	盾牌钱
+double-entry bookkeeping	复式簿记
+William Napier	威廉·纳皮尔
+Simon Stevin	西蒙·斯蒂文
+Prince of Orange	奥兰治亲王
+Thirty Years War	三十年战争
+War of the Spanish Succession	西班牙王位继承战争
+Malplaquet	马尔普拉凯
+levée en masse	全国总动员
+Wagram	瓦格拉姆
+Leipzig	莱比锡
+Karlsruhe	卡尔斯鲁厄
+Sans Souci	无忧宫
+House of Rothschild	罗斯柴尔德家族
+Condé	孔代
+Duke of Brunswick	不伦瑞克公爵
+ordres de battaille	会战序列
+états de situation	态势表
+fodder-magazines	饲草库
+Wellington	威灵顿公爵
+Tamerlaine	帖木儿
+Ghengis Khan	成吉思汗
+Lombardy	伦巴第
+Snellius	斯涅尔
+Alkmaar	阿尔克马尔
+Bergen-op-Zoom	贝亨奥普佐姆
+Giovanni Maraldi	乔瓦尼·马拉尔迪
+Jacques Cassini	雅克·卡西尼
+Schettan	舍坦
+Silesia	西里西亚
+Sully	苏利
+Henry IV	亨利四世
+Fénelon	费奈隆
+Necker	内克尔
+Louis XVI	路易十六
+Lavoisier	拉瓦锡
+Newton	牛顿
+au point du jour	破晓时分
+Continental Army	大陆军
+George Washington	乔治·华盛顿
+encounter battles	遭遇战
+corps d'armée	军
+Jena	耶拿
+Levant	黎凡特
+spritsail	斜桁帆
+lee shore	下风岸
+full-rigged ship	全帆装船
+Basque	巴斯克
+carracks	卡拉克船
+caravels	卡拉维尔帆船
+East Indies	东印度群岛
+Magellan	麦哲伦
+portolan	波特兰海图
+loxodromes	等角航线
+wind rose	风玫瑰
+Mercator	墨卡托
+Ortelius	奥特里乌斯
+Waghenaer	瓦赫纳尔
+Blaue	布劳
+Elsevier	埃尔泽维尔
+bullion	金银条
+spices	香料
+dyestuffs	染料
+la guerre de course	破袭战
+dispatch boats	传令舰
+Piet Heyn	皮特·海因
+Silver Fleet	白银舰队
+Trafalgar	特拉法尔加
+Nile	尼罗河
+James Lind	詹姆斯·林德
+scurvy	坏血病
+Nelson	纳尔逊
+yard arm to yard arm	桁端对桁端
+centerdecks	中层甲板
+Horn	荷恩
+Luebeck	吕贝克
+men-of-war	军舰
+recoil	后坐
+iron-cannon foundries	铁炮铸造厂
+broadside	舷侧
+line ahead	纵队
+line abreast	横队
+fighting instructions	作战条令
+admiralties	海军部
+weather gage	上风位
+lee gage	下风位
+raking	纵射
+Tai-fun	台风
+Cape	好望角
+War of 1812	1812年战争
+hinterland	腹地
+stratos	民众军
+warriors	战士
+standing armies	常备军
+Mongol Empire	蒙古帝国
+esprit de corps	团队精神
+primipilus	首席百夫长
+equites	骑士阶层
+centurions	百夫长
+Tokugawa	德川
+free companies	自由雇佣军团
+patron saint	主保圣人
+Antoine Andreossy	安托万·安德罗西
+Canal du Midi	米迪运河
+The Republic	《理想国》
+naval officers	海军军官
+Écoles Militaires	军事学校
+Mézières	梅济耶尔
+St. Petersburg	圣彼得堡
+Munich	慕尼黑
+Wiener Neustadt	维也纳新城
+Woolwich	伍利奇
+Dartmouth	达特茅斯
+Toulon	土伦
+Le Havre	勒阿弗尔
+Brest	布雷斯特
+Potsdam	波茨坦
+Brienne le Château	布里埃纳城堡
+Berlin Kriegsakademie	柏林军事学院
+West Point	西点军校
+maréchal de France	法兰西元帅
+Restoration	王政复辟
+Moltke	毛奇
+management of violence	暴力的管理
+Bundeswehr	联邦国防军
+nation in arms	武装民族
+Marius	马略
+Augustus	奥古斯都
+Thucydides	修昔底德
+Polynaeus	波利埃努斯
+Frontinus	弗龙蒂努斯
+Plato	柏拉图
+timocratic	财产制的
+Hans Lippershey	汉斯·李普希
+Middelburg	米德尔堡
+Robert Hooke	罗伯特·胡克
+Carnot	卡尔诺
+Chappé telegraph	沙普电报
+Claude Chappé	克劳德·沙普
+Le Quesnoy	勒凯努瓦
+sinecure	闲差
+Aspern	阿斯佩恩
+Kronstadt	喀琅施塔得
+Warsaw	华沙
+Trier	特里尔
+Rhineland	莱茵兰
+electro-optical telegraph	电-光电报
+Leiden Jar	莱顿瓶
+The Scots' Magazine	《苏格兰杂志》
+Samuel Morse	塞缪尔·莫尔斯
+dot-and-dash code	点划码
+Friedrich List	弗里德里希·李斯特
+Rastadt	拉施塔特
+Baden	巴登
+Sebastopol	塞瓦斯托波尔
+Crimean War	克里米亚战争
+Olmütz	奥尔米茨
+Wilhelm I	威廉一世
+Count von Wartensleben	冯·瓦滕斯莱本伯爵
+crème de la crème	精华中之精华
+Ludendorff	鲁登道夫
+Groener	格勒纳
+Technocratic Movement	技治主义运动
+Lloyd George	劳合·乔治
+Lord Kitchener	基奇纳勋爵
+grand strategy	大战略
+Clemenceau	克列孟梭
+Foch	福煦
+Conduite de la Guerre	《战争指导》
+Hans von Seeckt	泽克特
+Charles de Gaulle	戴高乐
+John Fuller	富勒
+fighter-bombers	战斗轰炸机
+Panzer divisions	装甲师
+agonistic contest	竞技性较量
+Jean Bodin	让·博丹
+von der Goltz	冯·德·戈尔茨
+The Nation in Arms	《武装的民族》
+war of annihilation	歼灭战
+Unconditional Surrender	无条件投降
+Robert Fulton	罗伯特·富尔顿
+balloon corps	气球部队
+railheads	铁路终端
+Weisungen	总指示
+percussion cap	火帽
+cylindro-conical bullet	圆柱锥形弹
+metal cartridges	金属弹壳
+smokeless powder	无烟火药
+recoil system	后坐系统
+French 75	法国75毫米炮
+Dreyse	德莱赛
+Maxim	马克沁
+needle gun	针发枪
+Solferino	索尔费里诺
+Nachod	纳霍德
+Skalitz	斯卡利茨
+Soor	索尔
+Schweinschadel	施魏因舍德尔
+la guèrra fresca e gioiósa	清新欢快的战争
+Theodore Roosevelt	西奥多·罗斯福
+Rudyard Kipling	吉卜林
+Friedrich von Bernhardi	伯恩哈迪
+entrenchment	掘壕
+camouflage	伪装
+horizon blue	地平线蓝
+field gray	野战灰
+olive green	橄榄绿
+steel helmets	钢盔
+peaked caps	大檐帽
+tiger suits	虎纹迷彩
+combat fatigues	作战服
+Tercios	西班牙大方阵
+Swedish crosses	瑞典十字阵
+skirmishing lines	散兵线
+leapfrogging	交替跃进
+control-by-wire	线控
+Somme	索姆河
+alte Desauer	德绍的老利奥波德
+Balaclava	巴拉克拉瓦
+Franco-Prussian War	普法战争
+chassepots	夏塞波步枪
+mitrailleuses	米特拉耶兹连珠枪
+Russian Civil War	俄国内战
+Russo-Polish War	苏波战争
+salient	突出部
+cauldron	大锅
+shrapnel	榴霰弹
+infiltration tactics	渗透战术
+flamethrower	火焰喷射器
+submachine gun	冲锋枪
+Caporetto	卡波雷托
+Cambrai	康布雷
+Central Powers	同盟国
+apostles of mechanization	机械化使徒
+Salisbury Plain	索尔兹伯里平原
+armored personnel carriers	装甲运兵车
+self-propelled gun	自行火炮
+self-propelled torpedoes	自航鱼雷
+armored division	装甲师
+Blitzkrieg	闪电战
+interdiction	遮断
+Guderian	古德里安
+Fellgiebel	费尔吉贝尔
+two-way radio	双向无线电
+Koniev	科涅夫
+Rokossovsky	罗科索夫斯基
+River Bug	布格河
+Golan Heights	戈兰高地
+antitank trenches	反坦克壕
+minefields	雷场
+Alam el Haifa	阿拉姆哈勒法
+Rommel	隆美尔
+air power	空权
+Daedalus	代达罗斯
+Icarus	伊卡洛斯
+Eylmer the Lame	跛子艾尔默
+ornithopter	扑翼机
+Montgolfier	蒙戈尔菲耶兄弟
+J. A. C. Charles	查尔斯
+Gibraltar	直布罗陀
+aerostatic	浮空装置
+Valmy	瓦尔米
+tethered balloons	系留气球
+Leon Gambetta	甘贝塔
+tables of organization	编制表
+horribile dictu	说来可怕
+dirigible	飞艇
+airships	飞艇
+Wright brothers	莱特兄弟
+H. G. Wells	威尔斯
+A Modern Utopia	《现代乌托邦》
+Alberto Santos-Dumont	桑托斯·杜蒙
+Samuel Langley	兰利
+Potomac	波托马克河
+Libya	利比亚
+aerial photography	航空摄影
+Zeppelins	齐柏林飞艇
+Oswald Boelcke	奥斯瓦尔德·伯尔克
+dogfights	空中缠斗
+parachute	降落伞
+vertical envelopment	垂直包围
+Gabriele d'Annunzio	邓南遮
+Goering	戈林
+Allenby	艾伦比
+pinpricks	针刺
+biplanes	双翼机
+triplanes	三翼机
+monoplanes	单翼机
+aluminum	铝
+turbochargers	涡轮增压器
+Luftwaffe	德国空军
+dive bombers	俯冲轰炸机
+night fighters	夜间战斗机
+Stanley Baldwin	斯坦利·鲍德温
+Doppler effect	多普勒效应
+radar	雷达
+war room	作战室
+ground control radar	地面引导雷达
+teleprinter	电传打字机
+barrage balloons	阻拦气球
+antiaircraft batteries	高炮连
+window	窗口干扰
+chaff	箔条
+bombsights	轰炸瞄准具
+Billy Mitchell	比利·米切尔
+Alexander Seversky	谢维尔斯基
+Giulio Douhet	杜黑
+Blitz	伦敦大轰炸
+ball-bearing factories	滚珠轴承厂
+targets of opportunity	临时目标
+slugging match	消耗互殴
+Falaise	法莱斯
+Arnhem	阿纳姆
+Malta	马耳他
+paratroopers	伞兵
+gliders	滑翔机
+Sicily	西西里
+barbarization	野蛮化
+juggernaut	巨兽
+Afghanistan	阿富汗
+Napoleon Bonaparte	拿破仑·波拿巴
+Lebanon	黎巴嫩
+Ten Thousand	万人军
+van Creveld	范克里韦尔德
+Martin van Creveld	马丁·范克里韦尔德

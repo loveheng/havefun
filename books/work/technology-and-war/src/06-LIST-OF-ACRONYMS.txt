@@ -1,0 +1,65 @@
+## LIST OF ACRONYMS
+
+AWACS
+
+Advanced Warning and Control System
+
+BMD
+
+Ballistic Missile Defense
+
+ELINT
+
+Electronic Intelligence
+
+EMP
+
+Electro Magnetic Pulse
+
+ENIAC
+
+Electronic Numerical Integrator and Calculator
+
+FLIR
+
+Forward Looking Infra Red
+
+HUD
+
+Head Up Display
+
+ICBM
+
+Inter Continental Ballistic Missile
+
+MAD
+
+Mutual Assured Destruction
+
+MIRV
+
+Multiple Independent Reentry Vehicles
+
+MOS
+
+Military Occupation Specialty
+
+SALT
+
+Strategic Arms Limitation Talks
+
+SDI
+
+Strategic Defense Initiative
+
+SLBM
+
+Submarine Launched Ballistic Missile
+
+TERCOM
+
+Terrain Contour Matching
+
+WWMCCS
+
+World Wide Military Command and Control System

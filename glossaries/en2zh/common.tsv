@@ -1,0 +1,190 @@
+# 英文原版书 en→zh 术语表 · 跨书通用层
+# 用途：翻译前置约束（en→zh），与随书表 books/<书名>.tsv 合并使用；随书表优先于本层
+# 分层：common.tsv（跨书通用概念/术语/高复现经典专名）+ books/<书名>.tsv（随书专名/术语/歧义精确词组）
+# 升层规则：随书词条在第二本及以上复现时人工升入本层；多义词用精确词组且「先长后短」避免误伤
+# 来源：从《技术与战争》831 条中精选高置信度跨书通用项（每条均可溯源至随书表），不含本书特有专名
+# 审定：AI 起草，用户终审
+technology	技术
+military technology	军事技术
+weapon system	武器系统
+weapon systems	武器系统
+hardware	硬件
+military hardware	军事装备
+know how	专门知识
+Age of Tools	工具时代
+Age of Machines	机器时代
+Age of Systems	系统时代
+Age of Automation	自动化时代
+field warfare	野战
+siege warfare	攻城战
+fortress warfare	要塞战
+field fortifications	野战工事
+curtain wall	城墙
+crenelation	垛口
+parapet	胸墙
+machicolation	突堞
+donjon	主堡
+sally port	出击口
+escalade	攀城
+ram	攻城槌
+siege tower	攻城塔
+scaling ladder	云梯
+mining	坑道作业
+ballista	弩炮
+catapult	弹射器
+trebuchet	配重投石机
+arbalest	劲弩
+mechanical artillery	机械炮
+limes	边墙
+naval warfare	海战
+the infrastructure of war	战争的基础设施
+logistics	后勤
+intelligence	情报
+operations	战役
+strategy	战略
+tactics	战术
+command	指挥
+organization	组织
+mobility	机动性
+tactical mobility	战术机动
+strategic mobility	战略机动
+shock and fire	突击与火力
+missile weapons	投射武器
+shock-oriented	以突击为主的
+long-range weapons	远程武器
+infantry	步兵
+heavy infantry	重装步兵
+light infantry	轻步兵
+cavalry	骑兵
+heavy cavalry	重骑兵
+light cavalry	轻骑兵
+horse archers	骑射手
+archers	弓箭手
+bowmen	弓手
+foot soldiers	徒步士兵
+phalanx	方阵
+phalangists	方阵兵
+legion	军团
+legionaries	军团兵
+auxiliaries	辅助部队
+mercenaries	雇佣兵
+chariot	战车
+composite bow	复合弓
+longbow	长弓
+crossbow	弩
+sling	投石索
+sword	剑
+spear	矛
+pike	长矛
+lance	骑枪
+javelin	标枪
+body armor	护身甲
+helmet	头盔
+shield	盾
+stirrup	马镫
+knights	骑士
+chivalry	骑士制度
+warrior aristocracies	军事贵族
+mechanical engines	机械装置
+Greek fire	希腊火
+gunpowder revolution	火药革命
+edged weapons	冷兵器
+firearms	火器
+gunpowder	火药
+musket	火枪
+Industrial Revolution	工业革命
+irrational technology	非理性技术
+automated war	自动化战争
+cybernetics	控制论
+feedback	反馈
+the invention of invention	发明的发明
+the rise of professionalism	职业化的兴起
+make-believe war	拟真战争
+real war	真实战争
+indirect approach	间接路线
+neolithic revolution	新石器革命
+paleolithic	旧石器时代
+mesolithic	中石器时代
+neolithic	新石器时代
+prehistory	史前时代
+sedentary peoples	定居民族
+nomads	游牧民族
+hydraulic civilizations	水利文明
+steppes	草原地带
+antiquity	古代
+Middle Ages	中世纪
+high Middle Ages	中世纪盛期
+Crusades	十字军东征
+Old World	旧大陆
+Eurasian continent	欧亚大陆
+Asia Minor	小亚细亚
+Hellenistic	希腊化
+Greeks	希腊人
+Romans	罗马人
+Persians	波斯人
+Byzantines	拜占庭人
+Mongols	蒙古人
+Germans	日耳曼人
+Saracen	撒拉森
+Moslems	穆斯林
+seapower	海权
+air power	空权
+blockade	封锁
+amphibious operations	两栖作战
+landing craft	登陆艇
+galley	桨帆船
+compass	罗盘
+dead reckoning	航位推算
+submarine	潜艇
+torpedoes	鱼雷
+radar	雷达
+deterrence	威慑
+attack helicopter	攻击直升机
+barbed wire	铁丝网
+dumdum bullet	达姆弹
+napalm	凝固汽油弹
+grand strategy	大战略
+balance of power	势力均衡
+combatants	战斗人员
+noncombatants	非战斗人员
+war of annihilation	歼灭战
+Unconditional Surrender	无条件投降
+Blitzkrieg	闪电战
+Panzer divisions	装甲师
+armored division	装甲师
+infiltration tactics	渗透战术
+dogfights	空中缠斗
+parachute	降落伞
+vertical envelopment	垂直包围
+paratroopers	伞兵
+dive bombers	俯冲轰炸机
+night fighters	夜间战斗机
+fighter-bombers	战斗轰炸机
+Luftwaffe	德国空军
+standing armies	常备军
+nation in arms	武装民族
+levée en masse	全国总动员
+esprit de corps	团队精神
+management of violence	暴力的管理
+Bundeswehr	联邦国防军
+Sun Tzu	孙子
+dao	道
+Clausewitz	克劳塞维茨
+Jomini	若米尼
+Machiavelli	马基雅维利
+Liddell Hart	利德尔·哈特
+Alexander the Great	亚历山大大帝
+Julius Caesar	尤利乌斯·恺撒
+Hannibal	汉尼拔
+Napoleon Bonaparte	拿破仑·波拿巴
+Homer	荷马
+Thucydides	修昔底德
+Polybius	波利比乌斯
+Vegetius	韦格蒂乌斯
+Frederick the Great	腓特烈大帝
+Moltke	毛奇
+Schlieffen	施里芬
+Guderian	古德里安
+Rommel	隆美尔
+The Prince	《君主论》
+The Republic	《理想国》
