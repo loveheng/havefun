@@ -2,3 +2,8 @@
 # 用途：uncertainty-scan（uscan）未实证标记已知误报/有意降级的放行清单
 # 格式：每行一个正则；# 为注释
 # 收录标准：逐处核读定性为「有意降级/已知误报」才收录；修复后删行恢复监控
+# 2026-12-26 审核：req-status.sh 自身扫描模式串/说明文案，epub-t2s.py 候选草稿表头「待确认」文案，均非不确定实现
+^scripts/agent-tools/req-status\.sh:.*需求文档体检：提取章节结构与 TODO
+^scripts/agent-tools/req-status\.sh:.*未决标记明细（TODO
+^scripts/agent-tools/req-status\.sh:.*PATTERN='TODO
+^scripts/agent-tools/epub-t2s\.py:.*候选草稿.*目标列留空待确认

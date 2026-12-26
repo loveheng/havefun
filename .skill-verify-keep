@@ -1,0 +1,3 @@
+# 语义确认保留：核实为语义正确的误报锚点（修复后删行恢复监控）
+# viewpoint-to-posts/SKILL.md:47「可新增版本模板文件，如 deep-analysis.md」是举例的模板名，非真实路径引用
+deep-analysis.md

@@ -4,16 +4,17 @@ format: v1
 epic: book-t2s
 total-merged: 2
 last-merge: 2026-12-22
-kind: temp
 ---
 
-# book-t2s（临时）
+# book-t2s（书流常驻正式 epic）
+
+> 繁体书转简体（t2s-workflow）与英文书翻简体（en2zh-workflow）共用本 epic，承载跨书管线共识、词表升层与两套 SOP 的决策日志；不走 devlog archive，维护态永驻 epics/。发帖流另按「一观点一 temp epic」新建。
 
 - [挂载] docs/book-t2s/book-t2s.md
 
 ## 管线共识（2026-12-22 归并）
 
-- 流水线：`epub-t2s.py` tw2sp 全量转换 → `--post` 分级词表（tier0 译名 / tier1 台式用语全自动；tier2 歧义只出复核清单；books/<书名>.tsv 随书全自动）→ `--discover` 挖候选→人工审稿建随书表→重跑 post → `--verify`/`--meta`/`--check` 收尾。成稿落 `books/simplified/<书名>简体版.epub`，校对清单/T2 清单同目录。
+- 流水线：`epub-t2s.py` tw2sp 全量转换 → `--post` 分级词表（tier0 译名 / tier1 台式用语全自动；tier2 歧义只出复核清单；books/<书名>.tsv 随书全自动）→ `--discover` 挖候选→人工审稿建随书表→重跑 post → `--verify`/`--meta`/`--check` 收尾。目录分工与新增/已译状态以 `books/README.md` 为唯一事实源：源本 `books/sources/`（市售对照基准 `books/sources/reference/`）、每本书中间过程数据 `books/work/<书或slug>/`（一本书一个目录：英文书 manifest/src/zh/长难句清单/preview，繁体书候选草稿/校对清单/T2）、成稿 `books/simplified/<书名>简体版.epub`；随书词表 `<书名>.tsv` 留 `glossaries/t2s/books/`。
 - OpenCC tw2sp 短语层有误转（核心→内核、複製→拷贝、儲存→保存、高階主管→高端主管、簡報→演示文稿）与漏转（雷射/行销/智能型/微影/光罩/位在等）：误转项在词表登记（源词成稿零命中，用于 verify 解释消噪），漏转项词表替换。**术语取舍以同书市售简体译本为准**。
 - 繁简同形歧义词（保存类）不盲目进自动层：保存→存储 落 tier2 人工复核；词中夹 HTML 标签导致的替换扑空，`(?:<[^>]+>)*` 正则点杀后补跑 post。
 - 质量口径：自读/草稿级。人工复核面 = verify 聚合清单（模式级）+ T2 复核清单；繁体残留良性白名单 么/著/於/乾（规范字）。
@@ -30,4 +31,4 @@ kind: temp
 - 长难句机械件：`scripts/agent-tools/long-sentence-scan.py`（project 池，manual/docs，--self-test）。检测 PARA>300/LONG>120/DE>=6/PASSIVE 两区清单；`--split` 按句号把密集段拆成多段（零改字、幂等、默认 dry-run，`--apply` 落盘）。全书密集段 270→0（新增 271 段、196840 非空白字不变）；句级 87 项含插入语/限定从句与合理被动，留语义精修清单 `books/work/technology-and-war/长难句清单.md` B 区，不机械改写。
 
 ## 断点
-- [断点] 全书完译：done 30/36（余 6 文档为 skip：封面/书名页/版权/目录/索引/封底），check 归零。全本已 assemble → books/simplified/技术与战争简体版.epub（30 章，zip 校验 OK）。下一步：用户验收全本（文风/术语/译名）→ 按 t2s 惯例出校对清单/复核项；验收过即本 epic 可走 devlog archive 收尾。术语表 ~831 条（AI 起草，用户终审）
+- [断点] 常驻待命：五本成稿（繁转简 4 本 + 英译简《技术与战争》30 章）均已验收落 books/simplified/；下一本繁体书走 t2s-workflow、英文书走 en2zh-workflow，均挂本 epic，完工按 devlog bp 刷新断点、决策记 docs/book-t2s/book-t2s.md，不归档

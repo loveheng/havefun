@@ -14,8 +14,8 @@ description: 当用户提供英文原版 EPUB 要求翻译成中文（自读/草
 
 ## 命名与落点
 
-- 一本英文书 = 一个 `book-t2s` epic 下的支线；书 slug 取英文书名小写连字符（如 `technology-and-war`）。
-- 三处对应：工作区 `books/work/<slug>/`（内含 `<work>/manifest.json`、`<work>/src/`、`<work>/zh/`）、`glossaries/en2zh/books/<中文书名>.tsv`（随书术语表）、`books/simplified/<中文书名>简体版.epub`（成品）。
+- 一本英文书 = 常驻正式 epic `book-t2s` 下的一本支线（与 `t2s-workflow` 共用该 epic，不归档）；书 slug 取英文书名小写连字符（如 `technology-and-war`）。
+- 源本 `books/sources/`（原书英文 epub）；三处对应：工作区 `books/work/<slug>/`（内含 `<work>/manifest.json`、`<work>/src/`、`<work>/zh/`）、`glossaries/en2zh/books/<中文书名>.tsv`（随书术语表）、`books/simplified/<中文书名>简体版.epub`（成品）。新增/已译状态登记见 `books/README.md`。
 - `<work>/meta-zh.json` 在工作区内：`title` / `creator` / `language: zh-CN` / `description`（自读草稿级声明）。
 
 ## 术语表分层（翻译前置约束）
@@ -53,6 +53,6 @@ description: 当用户提供英文原版 EPUB 要求翻译成中文（自读/草
 
 ## 收尾
 
-- 更新 `context/epics/book-t2s/memory.md` 断点与 `context/epics/book-t2s/devlog.md`（变更强制配对验证）；记入 `docs/book-t2s/book-t2s.md` 决策日志。
-- 成品经用户终审通过后，本支线可按 `devlog archive` 口径收尾（temp epic 归档即终态）。
+- 更新常驻 epic `book-t2s` 的 memory 断点与 devlog（变更强制配对验证）；记入 `docs/book-t2s/book-t2s.md` 决策日志；在 `books/README.md` 更新该书状态（处理中进度 / 已译）。
+- 成品经用户终审通过后刷新断点待下一本；`book-t2s` 为书流常驻正式 epic，不归档、不 reopen。
 - 本 skill 新增/改名后按 `xiaolequ0825-index` 同步 `docs/skills/README.md`。
