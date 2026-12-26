@@ -20,6 +20,7 @@
 ## epic 约定
 
 - 发帖流「一观点一 epic」：新建临时短周期 epic（`kind: temp`，`mount-init --temp` / `--mark-temp`），收尾走 `devlog archive`（归档即终态，不 reopen）；`posts/<epic名>/` 保留为只读成稿库。
+- 发帖流「体系底座常驻 epic」：`posts`（`context/epics/posts/` + `docs/posts/posts.md`）承载六平台模板域、流程 skill 与 `posts/README.md` 索引体系，不对应单条观点，不走 `devlog archive`；与「一观点一 epic」分工。
 - 书流「共用常驻 epic」：繁体书转简体（`t2s-workflow`）与英文书翻简体（`en2zh-workflow`）共用正式常驻 epic `book-t2s`（`context/epics/book-t2s/` + `docs/book-t2s/book-t2s.md`），承载跨书管线共识、词表升层与决策日志；完工刷新断点待下一本，不走 `devlog archive`。
 - `misc` 为常驻散修兜底。
 
