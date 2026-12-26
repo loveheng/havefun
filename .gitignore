@@ -3,3 +3,4 @@ context/CURRENT
 *.bp.lock
 __pycache__/
 *.pyc
+books/
